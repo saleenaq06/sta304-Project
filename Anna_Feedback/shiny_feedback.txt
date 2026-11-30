@@ -1,0 +1,58 @@
+STA304 SHINY WEBSITE FEEDBACK
+
+Total: 3.5 / 7
+
+AI DISCLOSURE
+I used an AI tool (Claude) to help turn my spoken and typed notes into more detailed written feedback. I did not upload your project, your code, or any part of your app into an LLM. The AI only expanded and clarified my own comments so I could return faster and more detailed feedback. The marks and the judgments behind them are mine.
+
+
+RUBRIC BREAKDOWN
+
+Deployment & Accessibility (1 / 1)
+
+Interactive Plots (2.5 / 2.5)
+
+Filtering & Display Controls (1.5 / 1.5)
+
+Interpretation of Results (0.55 / 1)
+- Interpretations accompany the key outputs and are understandable: 0.15 / 0.6
+- Axes, legends and interpretations use readable variable names: 0.4 / 0.4
+Comment: Conclusions are drawn without regard to significance, the RQ3 reasoning is wrong, and several caveats are carried over from the example. See comments 2 to 4 and 6.
+
+Organization & Usability (0.45 / 1)
+- Logically organized and easy to navigate: 0.25 / 0.5
+- Plots properly labelled and the app is polished: 0.2 / 0.5
+Comment: The layout and theme closely follow the example, and the jitter in RQ2 is a problem for ordinal data. See comments 1 and 5.
+
+Subtotal from the rubric: 6 / 7
+
+Originality adjustment: -2.5
+Comment: See comment 7.
+
+
+DETAILED COMMENTS
+
+1. Theme
+If you are going to borrow the code at the base, at least change the flatly theme to something else. The app looks very similar to the example visually. The content of the research questions does at least differ, I suppose.
+
+2. Copied caveats and limitations
+You also reused some of the caveats and limitations from the example. I am not even that fond of them. I wrote them there as an example template and expected students to expand on them. In particular, you kept a version of these.
+- "Our respondents are a convenience sample, not a random sample, so results may not generalise to all students."
+- "Confidence and preparedness are measured on a Likert (ordinal) scale, so means and fitted lines should be read with caution."
+- "With a small sample, subgroup comparisons can be noisy..."
+Write limitations that come from your own study.
+
+3. "Keep in mind: this shows an association, not cause and effect."
+You do not need to give this disclaimer; you have an observational study, and this is an obvious limitation of observational studies.
+
+4. RQ1: directional conclusion
+If you do not determine that a difference is statistically significant, there is no point in writing a directional conclusion. A non-significant result means the difference you observed is consistent with chance, so saying that one group is higher or lower claims more than your test supports. Report what the test found (no evidence of a difference) rather than which group had the larger sample value.
+
+5. RQ2: jitter
+I noticed you used jitter in RQ2. I did not complain about this in your EDA, as it was not something you had before, but I do have a problem with it. When the data are truly ordinal, each variable only takes a few set values (such as 1 to 5). Jitter adds random noise to move points off those values, so the plot shows points at values that do not exist, like 3.2 on a 1 to 5 scale. This makes the data look continuous and can make a pattern look stronger or weaker than it is. The noise is also random, so the picture changes every time the plot redraws. If overlapping points are the concern, show the count at each combination instead, for example by sizing the points by how many responses fall there, or by using a tile or heatmap of counts.
+
+6. RQ3: conclusion
+I am not a fan of your conclusion. You state: "39% feel prepared. This is enough evidence to say that fewer than half of students feel prepared." Not necessarily. The reason you have evidence for this claim is that you later did a one-sample z-test, which gave a p-value below 0.05. It has nothing to do with the proportion you observed, because 39% could have happened by chance. Cite the test statistic and the p-value in the conclusion, since they are what support it.
+
+7. Originality
+Overall, because of how similar this website is to the current example, along with the many interpretation issues, I expect to give this a quite poor mark. I will not deduct everything for plagiarism, but a lot of it is the same, which is why the adjustment above is large.
